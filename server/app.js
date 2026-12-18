@@ -1,0 +1,11 @@
+const express = require('express'), cors = require('cors'), helmet = require('helmet'), morgan = require('morgan');
+const { notFound, errorHandler } = require('./middleware/error');
+const app = express();
+app.use(helmet());
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(express.json({ limit: '10kb' }));
+if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
+app.use('/api', require('./routes'));
+app.use(notFound);
+app.use(errorHandler);
+module.exports = app;
