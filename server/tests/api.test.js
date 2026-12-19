@@ -1,5 +1,5 @@
 process.env.JWT_SECRET = 'test'; process.env.NODE_ENV = 'test';
-const request = require('supertest'), mongoose = require('mongoose'), { MongoMemoryServer } = require('mongodb-memory-server'), app = require('../app');
+const request = require('supertest'), mongoose = require('mongoose'), { MongoMemoryServer } = require('mongodb-memory-server'), app = require('../app'), Place = require('../models/Place');
 let mongod, token;
 beforeAll(async () => { mongod = await MongoMemoryServer.create(); await mongoose.connect(mongod.getUri()); });
 afterAll(async () => { await mongoose.disconnect(); await mongod.stop(); });
@@ -32,6 +32,24 @@ describe('contacts CRUD', () => {
     const u = await request(app).put('/api/contacts/' + c.body._id).set(auth()).send({ name: 'Asha K', phone: '9876543210' });
     expect(u.body.name).toBe('Asha K');
     expect((await request(app).delete('/api/contacts/' + c.body._id).set(auth())).status).toBe(200);
+  });
+});
+
+describe('places', () => {
+  it('returns filtered and paginated places from the API', async () => {
+    await Place.insertMany([
+      { name: 'API Test Attraction Alpha', state: 'Goa', category: 'attraction' },
+      { name: 'API Test Hospital', state: 'Goa', category: 'hospital' },
+      { name: 'API Test Attraction Other State', state: 'Delhi', category: 'attraction' },
+    ]);
+
+    const r = await request(app).get('/api/places?state=Goa&category=attraction&page=1&limit=1')
+      .set({ Authorization: 'Bearer ' + token });
+
+    expect(r.status).toBe(200);
+    expect(r.body).toMatchObject({ total: 1, page: 1, pages: 1 });
+    expect(r.body.data).toHaveLength(1);
+    expect(r.body.data[0]).toMatchObject({ name: 'API Test Attraction Alpha', state: 'Goa', category: 'attraction' });
   });
 });
 

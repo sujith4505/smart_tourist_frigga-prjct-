@@ -18,8 +18,6 @@ select.inline{padding:4px 8px;font-weight:600}.link{background:none;border:0;col
 .place{padding:10px 0;border-top:1px solid var(--line)}.sm-t{font-size:13px;margin:4px 0 0}.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:12px}.tip{display:flex;gap:14px;align-items:flex-start;font-size:17px}.tip span{font-size:24px}.tip p{margin:4px 0 0}
 .toast{position:fixed;top:100px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--gtext);padding:12px 22px;border-radius:10px;z-index:30}
 .fab{position:fixed;right:30px;bottom:30px;width:80px;height:80px;border-radius:50%;border:0;background:var(--fab);font-size:32px;cursor:pointer;z-index:20;box-shadow:0 6px 20px rgba(37,99,235,.5)}
-.chat{position:fixed;right:30px;bottom:125px;width:400px;max-width:calc(100vw - 40px);background:var(--card);border:1px solid var(--line);border-radius:10px;z-index:20;overflow:hidden}.chat-h{padding:18px 16px;font-weight:700;background:var(--bg);border-bottom:1px solid var(--line)}
-.chat-b{height:340px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:85%;padding:12px 14px;border-radius:10px;background:var(--input)}.bubble.me{align-self:flex-end;background:var(--fab)}.chat form{padding:10px;border-top:1px solid var(--line)}
 footer{text-align:center;color:var(--muted);padding:22px;border-top:1px solid var(--line);background:rgba(15,23,42,.85)}footer p{margin:4px 0}
 @media(max-width:1000px){.grid3{grid-template-columns:1fr}.sos{flex-direction:column;gap:18px;align-items:flex-start}.hero h2{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

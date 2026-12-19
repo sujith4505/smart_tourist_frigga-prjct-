@@ -1,6 +1,6 @@
 const { Schema, model } = require('mongoose');
 const s = new Schema({
-  method: { type: String, enum: ['aadhaar', 'digitalId'], required: true },
+  method: { type: String, enum: ['aadhaar', 'digitalId'], required: true },  method: { type: String, enum: ['aadhaar'], required: true },
   identity: { type: String, required: true },
   name: { type: String, default: 'Tourist' },
   role: { type: String, enum: ['tourist', 'admin'], default: 'tourist' },
