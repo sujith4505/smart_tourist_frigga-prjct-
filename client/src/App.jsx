@@ -9,5 +9,5 @@ export default function App() {
       <Route path="/" element={<Protected><Dashboard /></Protected>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes></main>
-    <footer><p>© 2026 Tourist Safety App</p><p>Government of India • Made with <span style={{ color: '#ec4899' }}>♥</span> for travelers</p></footer></div></>);
+    <footer><p>© 2026 Tourist Safety App</p><p>Government of India • Made by Sujith<span style={{ color: '#ec4899' }}>♥</span> for travelers</p></footer></div></>);
 }
