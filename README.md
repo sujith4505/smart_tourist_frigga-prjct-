@@ -147,6 +147,9 @@ The scope and verification order above are from the recorded Code0 task. The scr
 - [Code0 usage record](docs/07_Code0_Usage.md)
 - [Known limitations](docs/08_Known_Limitations.md)-
   
-Tasks:.code0/tasks/6b261fc69fdaa47ee6521ac1.md
+Tasks:Tasks
+ 1.Rewrite README and create accurate project documentation
+ 2. remove chat feature 
+ 3. test and run the application 
 
 github repository link:https://github.com/sujith4505/smart_tourist_frigga-prjct-.git
